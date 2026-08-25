@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>Free Earning 2 Channel · Hub</title>
+  <!-- Font Awesome for subtle icons (optional but light) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(145deg, #0b0e1a 0%, #1a1f2f 100%);
+      padding: 1.2rem;
+    }
+
+    /* main card – same feel as the image: dark, bold, glowing accents */
+    .landing-card {
+      max-width: 700px;
+      width: 100%;
+      background: #131826;
+      border-radius: 48px 48px 32px 32px;
+      padding: 2.2rem 1.8rem 2.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 215, 0, 0.15);
+      text-align: center;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255, 215, 0, 0.1);
+    }
+
+    /* glowing header */
+    .badge-free {
+      display: inline-block;
+      background: #f5b042;
+      color: #0b0e1a;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 0 20px rgba(245, 176, 66, 0.4);
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #f9e05d, #ffb347);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.6rem;
+      line-height: 1.2;
+      text-shadow: 0 0 15px rgba(255, 200, 50, 0.2);
+    }
+
+    .sub-headline {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #fff3d1;
+      background: rgba(255, 215, 0, 0.08);
+      padding: 0.6rem 1rem;
+      border-radius: 60px;
+      display: inline-block;
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      margin-bottom: 1.8rem;
+      letter-spacing: 0.3px;
+    }
+
+    .sub-headline i {
+      margin: 0 6px;
+      color: #f5b042;
+    }
+
+    .earn-badge {
+      background: #1e2538;
+      border-radius: 80px;
+      padding: 0.9rem 1.2rem;
+      margin: 1.5rem 0 2rem;
+      border-left: 5px solid #f5b042;
+      border-right: 5px solid #f5b042;
+      box-shadow: inset 0 0 30px rgba(0,0,0,0.6);
+    }
+
+    .earn-badge p {
+      color: #f0e9d8;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .earn-badge span {
+      color: #fad974;
+      font-weight: 800;
+      background: #0b0e1a;
+      padding: 0.1rem 1rem;
+      border-radius: 40px;
+      margin: 0 4px;
+      display: inline-block;
+    }
+
+    .earn-badge small {
+      display: block;
+      color: #b9b3a0;
+      font-weight: 400;
+      font-size: 0.9rem;
+      margin-top: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .channel-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+      margin: 2.2rem 0 2rem;
+    }
+
+    .channel-item {
+      background: #1b2235;
+      border-radius: 80px;
+      padding: 0.6rem 0.6rem 0.6rem 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+      border: 1px solid #2e3750;
+      transition: all 0.15s;
+      box-shadow: 0 8px 0 #0b0e1a;
+    }
+
+    .channel-item:hover {
+      border-color: #f5b042;
+      box-shadow: 0 8px 0 #0b0e1a, 0 0 20px rgba(245, 176, 66, 0.2);
+      transform: scale(1.01);
+    }
+
+    .channel-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #f5f0e3;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .channel-name i {
+      color: #f5b042;
+      font-size: 1.4rem;
+      width: 1.8rem;
+      text-align: center;
+    }
+
+    .channel-name .hot-badge {
+      background: #d43f34;
+      color: white;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      margin-left: 4px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .btn-join {
+      background: #f5b042;
+      border: none;
+      padding: 0.6rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.8px;
+      color: #0b0e1a;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.15s;
+      cursor: default;
+      box-shadow: 0 4px 0 #a06f2a, 0 4px 12px rgba(245, 176, 66, 0.3);
+      text-transform: uppercase;
+    }
+
+    .btn-join i {
+      font-size: 1rem;
+    }
+
+    .btn-join:hover {
+      background: #fcc45e;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #a06f2a, 0 8px 20px rgba(245, 176, 66, 0.4);
+    }
+
+    .btn-join:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #a06f2a;
+    }
+
+    /* footer / copyright */
+    .footer-note {
+      margin-top: 2.2rem;
+      color: #6d738b;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+      border-top: 1px solid #262e44;
+      padding-top: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-note i {
+      color: #f5b042;
+      margin: 0 4px;
+    }
+
+    .footer-note .year {
+      font-weight: 600;
+      color: #a9b0cc;
+    }
+
+    /* emojis / decorative */
+    .fire-icon {
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    /* responsive */
+    @media (max-width: 480px) {
+      .landing-card {
+        padding: 1.8rem 1rem 2rem;
+        border-radius: 32px;
+      }
+
+      h1 {
+        font-size: 1.9rem;
+      }
+
+      .sub-headline {
+        font-size: 1rem;
+        padding: 0.4rem 0.8rem;
+      }
+
+      .earn-badge p {
+        font-size: 1.2rem;
+      }
+
+      .channel-item {
+        padding: 0.6rem 0.8rem 0.6rem 1.2rem;
+        border-radius: 60px;
+      }
+
+      .channel-name {
+        font-size: 0.95rem;
+      }
+
+      .btn-join {
+        padding: 0.5rem 1.2rem;
+        font-size: 0.8rem;
+      }
+
+      .btn-join i {
+        display: none; /* hide icon on small for cleaner look */
+      }
+    }
+
+    @media (max-width: 400px) {
+      .channel-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.6rem;
+        padding: 1rem 1rem;
+        border-radius: 30px;
+      }
+
+      .channel-name {
+        justify-content: center;
+      }
+
+      .btn-join {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="landing-card">
+    <!-- badge: FREE EARNING 2 CHANNEL (exact match) -->
+    <div class="badge-free">
+      <i class="fas fa-bolt" style="margin-right: 6px;"></i> FREE EARNING 2 CHANNEL
+    </div>
+
+    <!-- main headline -->
+    <h1>Join 2 Channels<br />For Monthly Free Earning!</h1>
+
+    <!-- subline with fire / earning -->
+    <div class="sub-headline">
+      <i class="fas fa-circle" style="color: #f5b042; font-size: 0.5rem; vertical-align: middle;"></i>
+      Earn ₹30K – ₹50K Every Month
+      <i class="fas fa-circle" style="color: #f5b042; font-size: 0.5rem; vertical-align: middle;"></i>
+    </div>
+
+    <!-- absolute free highlight -->
+    <div class="earn-badge">
+      <p>
+        <i class="fas fa-rupee-sign" style="color: #fad974; margin-right: 6px;"></i>
+        <span>₹30K – ₹50K</span>
+        <i class="fas fa-arrow-right" style="margin: 0 6px; color: #f5b042;"></i>
+        Absolutely FREE
+      </p>
+      <small><i class="fas fa-gem" style="margin-right: 4px;"></i> no investment · no hidden charges</small>
+    </div>
+
+    <!-- two channels exactly as in the image -->
+    <div class="channel-grid">
+      <!-- channel 1: EARNING HUB TIPS -->
+      <div class="channel-item">
+        <div class="channel-name">
+          <i class="fas fa-bullhorn"></i>
+          EARNING HUB TIPS
+          <span class="hot-badge"><i class="fas fa-fire"></i> HOT</span>
+        </div>
+        <div class="btn-join">
+          <i class="fas fa-arrow-right"></i> JOIN NOW
+        </div>
+      </div>
+
+      <!-- channel 2: SR LOOTERS (Official) -->
+      <div class="channel-item">
+        <div class="channel-name">
+          <i class="fas fa-crown" style="color: #fad974;"></i>
+          SR LOOTERS (Official)
+          <span class="hot-badge" style="background: #1f7b4d;"><i class="fas fa-check-circle"></i> VERIFIED</span>
+        </div>
+        <div class="btn-join">
+          <i class="fas fa-arrow-right"></i> JOIN NOW
+        </div>
+      </div>
+    </div>
+
+    <!-- footer: exactly as original: © 2026 Earning Hub Network -->
+    <div class="footer-note">
+      <div>
+        <i class="fas fa-circle" style="font-size: 0.4rem; opacity: 0.6;"></i>
+        <span class="year">© 2026 Earning Hub Network</span>
+        <i class="fas fa-circle" style="font-size: 0.4rem; opacity: 0.6;"></i>
+      </div>
+      <div style="font-size: 0.7rem; opacity: 0.5; letter-spacing: 1px;">
+        <i class="fas fa-shield-alt"></i> 100% free · join & earn
+      </div>
+    </div>
+
+    <!-- tiny decorative note: "same rakhna samje" – keeping it simple, exactly as described -->
+    <div style="margin-top: 0.8rem; color: #3b435e; font-size: 0.65rem; border-top: 1px dashed #1f263b; padding-top: 0.8rem; opacity: 0.6; letter-spacing: 0.6px;">
+      <i class="fas fa-check-circle" style="color: #4a7a5c;"></i> same layout · simple & clean
+    </div>
+  </div>
+</body>
+</html>
